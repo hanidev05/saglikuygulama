@@ -1,0 +1,168 @@
+GET  http://localhost:3000/users
+###
+
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Hasan",
+  "password": "Password"
+}
+
+###
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "email": "hasta@mail.com",
+  "password": "1234"
+}
+###
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "email": "hasta@mail.com",
+  "password": "1234"
+}
+###
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "email": "admin@mail.com",
+  "password": "admin123"
+}
+
+###
+GET http://localhost:3000/posts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiQmF0dWhhbiIsImlhdCI6MTc2Nzc3NzU5MH0.l_0FV6OhuuqdxEgaj29iSrquYkS9eoLLMAy0FCbzEDw
+###
+POST http://localhost:3000/login 
+Content-Type:application/json
+
+{
+  "username":"Berkay"
+}
+###
+POST http://localhost:3000/login 
+Content-Type:application/json
+
+{
+  "username":"Batuhan"
+}
+
+
+### Admin Login
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"   
+}
+###Doktor login
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "email": "doktor@example.com",
+  "password": "doktor123"   
+}
+### Get Hastalar (Admin yetkisi ile)
+GET http://localhost:3000/admin/hastalar
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW5AZXhhbXBsZS5jb20iLCJyb2xlIjoiQURNSU4iLCJpZCI6MSwiaWF0IjoxNzY3Nzg5NDE2LCJleHAiOjE3Njc3OTMwMTZ9.2etkWA7iSHksQ4dzIDsxNJVvDwBWbQb-3ATL6mEgAZw
+### Get doktorlar
+GET http://localhost:3000/admin/doktorlar
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW5AZXhhbXBsZS5jb20iLCJyb2xlIjoiQURNSU4iLCJpZCI6MSwiaWF0IjoxNzY4NTcyNzA3LCJleHAiOjE3Njg1NzYzMDd9.9-IInX4OF-MpXcw7SJ0mCmNMF3OA_-n-KhYM6fZo_Cc
+### Doktor kabul etme
+POST http://localhost:3000/admin/doktorlar/talep/1/onayla
+Authorization : Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW5AZXhhbXBsZS5jb20iLCJyb2xlIjoiQURNSU4iLCJpZCI6MSwiaWF0IjoxNzY4NDEzMjM3LCJleHAiOjE3Njg0MTY4Mzd9.QiDj4ASnEaC0oEED_b0unlT_Oswua5fuoDoeMjSjlJE
+### Doktor Reddetme 
+POST http://localhost:3000/admin/doktorlar/talep/3/reddet
+Authorization : Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW5AZXhhbXBsZS5jb20iLCJyb2xlIjoiQURNSU4iLCJpZCI6MSwiaWF0IjoxNzY4NDEzMzg3LCJleHAiOjE3Njg0MTY5ODd9.GfUah1CFbvxjCUN1boSLCENpYpzWbQEYD26MCjghU2w
+
+
+###Hasta ekleme apisi
+POST http://localhost:3000/register/hasta
+Content-Type: application/json
+
+{
+  "email": "hasta3@example.com",
+  "password": "hasta123",
+  "name": "Mehmet",
+  "birth": "1995-08-20",
+  "gender": "ERKEK",
+  "height": 175,
+  "weight": 70.5
+}
+###Doktor ekleme apisi
+POST http://localhost:3000/register/doktor
+Content-Type: application/json
+
+{
+  "email": "doktorb2@example.com",
+  "password": "doktor123",
+  "name": "Dr. berk",
+  "specialty": "Dermatoloji"
+}
+### LOGIN → JWT AL
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "email": "hastam2@example.com",
+  "password": "hasta123"
+}
+### HASTA PROFİL (JWT ile)
+GET http://localhost:3000/hasta/profil
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaGFzdGFtMkBleGFtcGxlLmNvbSIsInJvbGUiOiJIQVNUQSIsImlkIjo0OCwiaWF0IjoxNzY4ODM4NzYyLCJleHAiOjE3Njg4NDIzNjJ9.3ZCCZMy4eN1FdOP_VJakAnF0TTo36p2ImPGjKNv-X3M
+###
+PUT http://localhost:3000/hasta/profil
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaGFzdGFtMkBleGFtcGxlLmNvbSIsInJvbGUiOiJIQVNUQSIsImlkIjo0OCwiaWF0IjoxNzY4ODE4NTI4LCJleHAiOjE3Njg4MjIxMjh9.Fk8OjLZPxUn3De84BR2S2IMZweahxKazO4kSILtrLsQ
+
+{
+  "name": "Ahmet Yılmaz",
+  "birth": "1991-03-15",
+  "cinsiyet": "ERKEK",
+  "boy": 182,
+  "kilo": 78.2
+}
+###ilaçlar Hasta
+GET http://localhost:3000/hasta/ilaclar
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaGFzdGFtMkBleGFtcGxlLmNvbSIsInJvbGUiOiJIQVNUQSIsImlkIjo0OCwiaWF0IjoxNzY4ODQyNTg2LCJleHAiOjE3Njg4NDYxODZ9.Vbob1iFnA86BwZ4qCz40ZNJ3GvpVNCHwYynzv9ByFio
+
+###ilaç ekleme
+POST http://localhost:3000/hasta/ilaclar
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaGFzdGFtMkBleGFtcGxlLmNvbSIsInJvbGUiOiJIQVNUQSIsImlkIjo0OCwiaWF0IjoxNzY4ODQyNDkxLCJleHAiOjE3Njg4NDYwOTF9.aBDtVvJIhtt8sjvLCF8lkdRjDE_z5bMlPeEWwYrUeC8
+Content-Type: application/json
+
+{
+  "ilac_adi": "Aspirin",
+  "doz": "100mg",
+  "baslangic_tarih": "2026-01-20",
+  "bitis_tarih": "2026-01-25",
+  "ekleyen_rol": "HASTA",
+  "aktif_mi": true
+}
+###
+PUT http://localhost:3000/hasta/ilaclar/5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaGFzdGFtMkBleGFtcGxlLmNvbSIsInJvbGUiOiJIQVNUQSIsImlkIjo0OCwiaWF0IjoxNzY4ODM4NzYyLCJleHAiOjE3Njg4NDIzNjJ9.3ZCCZMy4eN1FdOP_VJakAnF0TTo36p2ImPGjKNv-X3M
+Content-Type: application/json
+
+{
+  "ilac_adi": "Aspirin Plus",
+  "doz": "150mg",
+  "baslangic_tarih": "2026-01-21",
+  "bitis_tarih": "2026-01-26"
+}
+### DOKTOR PROFİL (JWT ile)
+GET http://localhost:3000/doktor/profil
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiZG9rdG9yMkBleGFtcGxlLmNvbSIsInJvbGUiOiJET0tUT1IiLCJpZCI6NywiaWF0IjoxNzY4OTAxMjI3LCJleHAiOjE3Njg5MDQ4Mjd9.-ljPLF_Roj1pCdJhIpTTYTCmRaqNngU5JQrU5hCaR0Q
+###
+GET http://localhost:3000/hasta/doktorlar
+Authorization : Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaGFzdGFtMkBleGFtcGxlLmNvbSIsInJvbGUiOiJIQVNUQSIsImlkIjo0OCwiaWF0IjoxNzY4OTEwNDI0LCJleHAiOjE3Njg5MTQwMjR9.JDCSDUepUp51PDbBMi5hxJmuO0riTFddD75bVUh2CVs
+###
+GET http://localhost:3000/hasta/doktorlar/talepler
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaGFzdGFtMkBleGFtcGxlLmNvbSIsInJvbGUiOiJIQVNUQSIsImlkIjo0OCwiaWF0IjoxNzY4OTI1NjQxLCJleHAiOjE3Njg5MjkyNDF9.Tb-aRcFGmXfGkb_z1eeXHyRp3t5HbXyiwjaA0Spei0U
